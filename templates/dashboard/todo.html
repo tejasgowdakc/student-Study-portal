@@ -1,0 +1,114 @@
+{% extends 'dashboard/index.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">To-Do Task Manager</h2>
+        <p class="text-muted">
+            Manage tasks efficiently using deadlines and priorities
+        </p>
+    </div>
+
+    <!-- ADD TASK CARD -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            Add New Task
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="text-end">
+                    <button class="btn btn-primary">
+                        Add Task
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TASK LIST -->
+    <div class="row">
+        {% for todo in todos %}
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm
+                {% if todo.completed %}
+                    border-success
+                {% elif todo.due_date < today %}
+                    border-danger
+                {% else %}
+                    border-secondary
+                {% endif %}
+            ">
+                <div class="card-body">
+
+                    <!-- TASK TITLE -->
+                    <h5 class="fw-semibold">{{ todo.title }}</h5>
+
+                    <!-- TASK INFO -->
+                    <!-- TASK INFO -->
+<div class="mt-3">
+
+    <div class="mb-2">
+        <strong>Due Date:</strong>
+        <span class="text-muted">{{ todo.due_date }}</span>
+    </div>
+
+    <div class="mb-2">
+        <strong>Priority:</strong>
+
+        {% if todo.priority == "High" %}
+            <span class="badge bg-danger ms-2">High</span>
+        {% elif todo.priority == "Medium" %}
+            <span class="badge bg-warning text-dark ms-2">Medium</span>
+        {% else %}
+            <span class="badge bg-success ms-2">Low</span>
+        {% endif %}
+    </div>
+
+</div>
+
+
+                    <!-- STATUS -->
+                    {% if todo.completed %}
+                        <span class="badge bg-success">Completed</span>
+                    {% elif todo.due_date < today %}
+                        <span class="badge bg-danger">Overdue</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="mt-3">
+                        {% if not todo.completed %}
+                            <a href="{% url 'update-todo' todo.id %}"
+                               class="btn btn-sm btn-success">
+                                Mark as Done
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'delete-todo' todo.id %}"
+                           class="btn btn-sm btn-outline-danger float-end">
+                            Delete
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+        <div class="col-12">
+            <p class="text-center text-muted">
+                No tasks available. Start by adding a new task.
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

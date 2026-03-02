@@ -1,0 +1,36 @@
+{% extends 'dashboard/index.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center">✨ Create a Study Room</h1>
+
+    <div class="card shadow-sm p-4 mt-3">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="room-name" class="form-label fw-bold">📌 Room Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-success">
+                    🚀 Create Room
+                </button>
+                <a href="{% url 'study_rooms_list' %}" class="btn btn-secondary">🔙 Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Enhancing form styling */
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-top: 5px;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'dashboard/index.html' %}
+{% load static %}
+{% block content %}
+<section class='text-center container'>
+    <h2>Voice-to-Text Notes</h2>
+    <p>Click the button and start speaking to record your notes.</p>
+    
+    <button onclick="startListening()" class="btn btn-primary">Start Voice Note</button>
+    <p id="status" class="mt-3">Click the button and start speaking.</p>
+
+    <textarea id="note" rows="10" cols="50" class="form-control mt-3" placeholder="Your notes will appear here..."></textarea>
+    
+    <button onclick="saveNote()" class="btn btn-danger mt-3">Save Note</button>
+
+    <div id="message" class="mt-4"></div>
+
+    <script>
+        const statusText = document.getElementById('status');
+        const noteTextArea = document.getElementById('note');g
+        const messageDiv = document.getElementById('message');
+        let recognition;
+
+        // Check if the Web Speech API is supported
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = true;  // Capture continuous speech
+            recognition.interimResults = true; // Allow for partial text results
+
+            recognition.onstart = function () {
+                statusText.innerText = "Listening...";
+            };
+
+            recognition.onresult = function (event) {
+                const currentResult = event.results[event.resultIndex];
+                if (currentResult.isFinal) {
+                    noteTextArea.value += currentResult[0].transcript + '\n';
+                }
+            };
+
+            recognition.onerror = function () {
+                statusText.innerText = "Error in speech recognition.";
+            };
+
+            recognition.onend = function () {
+                statusText.innerText = "Stopped listening.";
+            };
+        } else {
+            statusText.innerText = "Speech recognition not supported in this browser.";
+        }
+
+        // Start listening to the user's voice
+        function startListening() {
+            recognition.start();
+        }
+
+        // Save the note to the server
+        function saveNote() {
+            const note = noteTextArea.value;
+
+            fetch('/save_note/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({ note: note })
+            })
+            .then(response => response.json())
+            .then(data => {
+                messageDiv.innerHTML = '<div class="alert alert-success">Note saved successfully!</div>';
+            })
+            .catch(error => {
+                messageDiv.innerHTML = '<div class="alert alert-danger">Error saving note. Please try again.</div>';
+            });
+        }
+    </script>
+</section>
+{% endblock content %}

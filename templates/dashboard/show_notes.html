@@ -1,0 +1,21 @@
+{% extends 'dashboard/index.html' %}
+{% load static %}
+{% block content %}
+<section class='text-center container'>
+    <h2>Your Saved Notes</h2>
+
+    {% if notes %}
+        <div class="content-section mt-5">
+            {% for note in notes %}
+                <div class="custom-header">
+                    <h4>{{ note.created_at }}</h4>
+                    <p>{{ note.note }}</p>
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No saved notes available.</p>
+    {% endif %}
+</section>
+{% endblock content %}

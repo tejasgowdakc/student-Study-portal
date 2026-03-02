@@ -1,0 +1,58 @@
+{% extends 'dashboard/index.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<!-- Homework Table Section -->
+<div class="container py-5">
+    {% if not homework_done %}
+        <div class="row g-4">
+            {% for homework in homeworks %}
+                <div class="col-md-4">
+                    <div class="card shadow-lg border-0 rounded-lg hover-shadow p-3">
+                        <div class="card-body">
+                            <h5 class="card-title text-dark">{{ homework.subject }}</h5>
+                            <h6 class="card-subtitle text-muted mb-3">{{ homework.title }}</h6>
+                            <p class="card-text mb-3">{{ homework.description|slice:":150" }}...</p>
+                            <p class="card-text text-muted">Due: {{ homework.due }}</p>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="form-check">
+                                    <a href="{% url 'update-homework' homework.id %}">
+                                        <input class="form-check-input" type="checkbox" {% if homework.is_finished %}checked{% endif %} disabled>
+                                        <label class="form-check-label">Mark as Completed</label>
+                                    </a>
+                                </div>
+                                <a href="{% url 'delete-homework' homework.id %}" class="text-danger">
+                                    <i class="fa fa-trash fa-2x"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-success text-center py-4">
+            <h4 class="mb-0">All homework completed! Add more to stay on track!</h4>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Create Homework Form Section -->
+<div class="container py-5">
+    <form method="POST" class="card shadow-lg p-5 rounded-lg hover-shadow">
+        {% csrf_token %}
+        <fieldset class="form-group">
+            <legend class="border-bottom mb-4 text-info">Create New Homework</legend>
+            {{ form|crispy }}
+        </fieldset>
+        <div class="form-group text-center">
+            <button class="btn btn-info btn-lg px-4 py-2 rounded-pill shadow-sm" type="submit">
+                <i class="fa fa-plus-circle"></i> Create Homework
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,27 @@
+{% extends 'dashboard/index.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="text-center container">
+    <h2>Knowledge Center</h2>
+    <p>Explore the latest news and interesting facts below.</p>
+
+    <h2>Latest News</h2>
+    <ul>
+        {% for article in news %}
+            <li>
+                <a href="{{ article.url }}" target="_blank">{{ article.title }}</a>
+                <p>{{ article.description }}</p>
+            </li>
+        {% empty %}
+            <p>No news available.</p>
+        {% endfor %}
+    </ul>
+    <br>
+
+  
+
+</section>
+
+{% endblock content %}

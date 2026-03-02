@@ -1,0 +1,94 @@
+{% extends 'dashboard/index.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .yt-card {
+        transition: 0.25s ease-in-out;
+        cursor: pointer;
+    }
+    .yt-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    .page-title {
+        font-weight: 700;
+        font-size: 28px;
+        border-left: 4px solid #dc3545;
+        padding-left: 10px;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <!-- Title section -->
+    <div class="mb-4">
+        <h2 class="page-title">YouTube Learning Search</h2>
+        <p class="text-muted">
+            Search videos from YouTube to improve your knowledge & learning experience 📚✨
+        </p>
+    </div>
+
+    <!-- Search form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form action="" method="POST" class="row g-3 align-items-center">
+                {% csrf_token %}
+                
+                <div class="col-md-10">
+                    {{ form }}
+                </div>
+
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-danger fw-bold" type="submit">
+                        Search ▶
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if results %}
+
+    <!-- Search Results Title -->
+    <h5 class="fw-bold mt-3 mb-3">Search Results:</h5>
+
+    <!-- Results Grid -->
+    <div class="row gy-4">
+        {% for result in results %}
+        <div class="col-md-6">
+            <a href="{{result.link}}" target="_blank" class="text-decoration-none text-dark">
+                <div class="card yt-card">
+                    <img src="{{result.thumbnail}}" class="card-img-top rounded-top" alt="Video Thumbnail">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-truncate" title="{{ result.title }}">{{ result.title }}</h6>
+                        <p class="text-primary small m-0">
+                            <strong>{{ result.channel }}</strong>
+                        </p>
+                        <p class="text-muted mb-1 small">{{ result.description|slice:":120" }}...</p>
+
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>{{ result.duration }}</span>
+                            <span>{{ result.views }}</span>
+                            <span>{{ result.published }}</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <!-- empty state when no results -->
+    <div class="text-center mt-5">
+        <img src="https://cdn-icons-png.flaticon.com/512/2058/2058148.png"
+             width="130" class="mb-3" alt="Search Icon">
+        <h5 class="fw-bold text-secondary">Start a Search 🚀</h5>
+        <p class="text-muted">Type any educational topic to explore YouTube video results here.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

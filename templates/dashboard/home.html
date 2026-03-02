@@ -1,0 +1,180 @@
+{% extends 'dashboard/index.html' %} 
+{% load static %} 
+{% block content %}
+
+<section class="container text-center">
+  <h1>WELCOME</h1>
+  <h4>Enjoy The Learning Process</h4>
+
+  <hr> <br>
+  <div class="row">
+    <div class="col-md-3">
+      <a href="{% url 'notes' %}">
+        <div class="card">
+          <img class="card-img-top" src="{% static 'images/notes.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              NOTES
+            </h5> "Capture Every Thought"
+            Organize your ideas and notes in one place. With our intuitive note-taking tool, jot down important points, create lists, and stay on top of your study goals. 📝✨
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a href="{% url 'homework' %}">
+        <div class="card">
+          <img class="card-img-top" src="{% static 'images/homework.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              HOMEWORK
+            </h5> "Stay Ahead of Deadlines"
+            Add homeworks and assign them deadlines. They will be displayed prioritised by deadlines 📖✅.
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a href="{% url 'youtube' %}">
+        <div class="card">
+          <img class="card-img-top" src="{% static 'images/youtube.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              YOUTUBE
+            </h5>"Learn Anytime, Anywhere"
+            Search Youtube and select your desired video to play it on youtube 🎥📚.
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3">
+      <a href="{% url 'todo' %}">
+        <div class="card">
+          <img class="card-img-top" src="{% static 'images/todo.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              To Do
+            </h5> "Your Personal Task Manager"
+            Plan your day effectively! Create, prioritize, and check off tasks as you complete them. Stay productive and in control of your study routine. 📋🕒
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="row">
+    <div class="col-md-3 ">
+      <a href="{% url 'books' %}">
+        <div class="card mt-20">
+          <img class="card-img-top" src="{% static 'images/books.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              BOOKS
+            </h5> "Your Digital Library"
+            Browse books from a list of neatly organised book menu 📚✨
+          </div>
+        </div>
+      </a>
+    </div>
+
+
+
+    <div class="col-md-3">
+      <a href="{% url 'dictionary' %}">
+        <div class="card">
+          <img class="card-img-top" src="{% static 'images/dictionary.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              DICTIONARY
+            </h5> "Expand Your Vocabulary"
+            A vocabulary from a book is troubling you? No problem, enter the word, and the meaning will be displayed
+            almost instantaneously. 📖🔍
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3">
+      <a href="{% url 'wiki' %}">
+        <div class="card">
+          <img class="card-img-top" src="{% static 'images/wiki.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              WikiPedia
+            </h5> "Explore the World of Knowledge"
+            Search and discover facts, articles, and detailed explanations from Wikipedia.🌐📘
+          </div>
+        </div>
+      </a>
+    </div>
+
+
+    <div class="col-md-3">
+      <a href="{% url 'conversion' %}">
+        <div class="card">
+          <img class="card-img-top" src="{% static 'images/conversion.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              CONVERSION
+            </h5> "Simplify Calculations"
+            Check out the conversion table, that helps you to convert measurements to more familiar ones of your choice. 🔢⚙️
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+
+  <hr> <br>
+  <div class="row">
+    <div class="col-md-3">
+      <a href="{% url 'voice_notes_page' %}">
+        <div class="card">
+          <img class="card-img-top" src="{% static 'images/voicetext.jpg' %}" alt="Notes image">
+          <div class="card-body">
+            <h5 class="card-title ">
+              Voice-to-Text Notes
+            </h5>
+            Break language barriers and make your learning or communication seamless with just a few clicks! 🌍✨
+          </div>
+        </div>
+      </a>
+    </div>
+
+
+    <div class="col-md-3">
+      <a href="{% url 'study_rooms_list' %}">
+          <div class="card">
+              <img class="card-img-top" src="{% static 'images/study_room.jpg' %}" alt="Study Room image">
+              <div class="card-body">
+                  <h5 class="card-title">
+                      STUDY ROOMS
+                  </h5>
+                  "Collaborate and Connect"
+                  Join study rooms for real-time discussions, shared learning, and project collaboration. 🌟💬.
+              </div>
+          </div>
+      </a>
+  </div>
+
+  <div class="col-md-3">
+    <a href="{% url 'knowledge_center' %}">
+      <div class="card">
+        <img class="card-img-top" src="{% static 'images/news.jpg' %}" alt="News image">
+        <div class="card-body">
+          <h5 class="card-title ">
+            KNOWLEDGE CENTER
+          </h5> "Latest"
+          Integrating news and trivia creates a balance between serious, informative content (news) and casual, making the both functional and fun!
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+
+
+</section>
+{% endblock content %}

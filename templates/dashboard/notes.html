@@ -1,0 +1,56 @@
+{% extends 'dashboard/index.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Your Notes</h2>
+
+    <!-- Notes List -->
+    <div class="row">
+        {% for note in notes %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <strong>{{ note.title }}</strong>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        {{ note.description|linebreaks }}
+                    </p>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                    <small class="text-muted">
+                        {{ note.created_at|date:"F j, Y" }}
+                    </small>
+                    <div>
+                        <a href="{% url 'notes-detail' note.id %}" class="btn btn-sm btn-info">
+                            View
+                        </a>
+                        <a href="{% url 'delete-note' note.id %}" class="btn btn-sm btn-danger">
+                            Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="text-muted">No notes available.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<hr class="my-4">
+
+<!-- Create Note Form -->
+<div class="container mb-5">
+    <h3 class="mb-3">Create a Note</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button class="btn btn-primary mt-2" type="submit">Save Note</button>
+    </form>
+</div>
+
+{% endblock content %}

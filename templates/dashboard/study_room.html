@@ -1,0 +1,108 @@
+{% extends 'dashboard/index.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Room Title -->
+    <h3 class="text-center text-primary mb-4">📌 Room: <strong>{{ room.name }}</strong></h3>
+
+    <div class="row">
+        <!-- Video Chat Section -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-lg rounded p-3 bg-light">
+                <h5 class="mb-3 text-info">🎥 Video Chat</h5>
+                <div id="video-container" class="d-flex flex-column align-items-center">
+                    <!-- Local Video -->
+                    <video id="local-video" autoplay muted class="border rounded mb-3 shadow-lg" width="100%" style="object-fit: cover;"></video>
+                    <!-- Remote Video -->
+                    <video id="remote-video" autoplay class="border rounded shadow-lg" width="100%" style="object-fit: cover;"></video>
+                </div>
+                <small class="text-muted">See and hear others in the room.</small>
+            </div>
+        </div>
+
+        <!-- Chat Section -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-lg rounded p-3 bg-light">
+                <h5 class="mb-3 text-success">💬 Chat</h5>
+                <!-- Chat Log -->
+                <div class="chat-log-container mb-2">
+                    <textarea id="chat-log" class="form-control rounded-3" rows="10" readonly placeholder="Chat with others here..." style="resize: none; border: 1px solid #ccc;"></textarea>
+                </div>
+                <div id="typing-indicator" class="text-muted d-none"><i class="fas fa-pencil-alt"></i> Other user is typing...</div>
+                <!-- Chat Input -->
+                <div class="input-group">
+                    <input id="chat-message-input" type="text" class="form-control rounded-3" placeholder="Type your message..." oninput="handleTyping()">
+                    <button id="chat-message-submit" class="btn btn-success rounded-3">Send</button>
+                </div>
+                <small class="text-muted d-block mt-2">Send your messages here!</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const roomName = "{{ room.name }}";
+    const chatSocket = new WebSocket(`ws://${window.location.host}/ws/study-room/${roomName}/`);
+
+    // Handling messages in chat
+    chatSocket.onmessage = function (e) {
+        const data = JSON.parse(e.data);
+        document.getElementById('chat-log').value += `${data.message}\n`;
+        scrollToBottom();
+    };
+
+    chatSocket.onclose = function () {
+        console.error('Chat socket closed unexpectedly.');
+    };
+
+    // Sending chat message
+    document.getElementById('chat-message-submit').onclick = function () {
+        const messageInput = document.getElementById('chat-message-input');
+        const message = messageInput.value.trim();
+        if (message) {
+            chatSocket.send(JSON.stringify({ 'message': message }));
+            messageInput.value = ''; // Clear the input field after sending
+            document.getElementById('typing-indicator').classList.add('d-none'); // Hide typing indicator
+        }
+    };
+
+    // Update the chat with real-time typing
+    let typingTimeout;
+    function handleTyping() {
+        clearTimeout(typingTimeout);
+        chatSocket.send(JSON.stringify({ 'message': 'typing...' }));
+        document.getElementById('typing-indicator').classList.remove('d-none');
+        
+        typingTimeout = setTimeout(() => {
+            document.getElementById('typing-indicator').classList.add('d-none');
+        }, 1000); // Hide typing indicator after 1 second of inactivity
+    }
+
+    // Scroll to the bottom of the chat log when new messages arrive
+    function scrollToBottom() {
+        const chatLog = document.getElementById('chat-log');
+        chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    // Get user's media for video
+    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+        .then(stream => {
+            document.getElementById('local-video').srcObject = stream;
+        })
+        .catch(err => {
+            console.error('Error accessing media devices.', err);
+        });
+
+    // Handle receiving video from other users (Remote video stream)
+    chatSocket.onmessage = function (e) {
+        const data = JSON.parse(e.data);
+        if (data.type === 'video') {
+            // Logic to display remote video
+            document.getElementById('remote-video').srcObject = data.stream;
+        }
+    };
+</script>
+
+<!-- Add custom icons for better visual appeal -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+{% endblock %}
